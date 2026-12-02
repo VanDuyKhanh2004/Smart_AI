@@ -43,6 +43,7 @@ const promotionRoutes = require("./routes/promotionRoutes");
 const storeRoutes = require("./routes/storeRoutes");
 const appointmentRoutes = require("./routes/appointmentRoutes");
 const chatRoutes = require("./routes/chatRoutes");
+const adminDiagnosticsRoutes = require("./routes/adminDiagnostics");
 const path = require("path");
 
 const { startBullMQ, stopBullMQ } = require("./bullmq/bootstrap");
@@ -181,6 +182,7 @@ app.get("/test-chat", (req, res) => {
 ============================================================ */
 
 app.use("/api/health", healthRoutes);
+app.use("/api/admin", adminDiagnosticsRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/complaints", complaintRoutes);
