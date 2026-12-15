@@ -8,6 +8,7 @@ const logger = require("./utils/logger");
 const correlationId = require("./middlewares/correlationId");
 const requestLogger = require("./middlewares/requestLogger");
 const securityHeaders = require("./middlewares/securityHeaders");
+const avatarStatic = require("./middlewares/avatarStatic");
 const { trustProxyHops } = require("./configs/trustProxy");
 const { parseCookies, noStoreAuthResponses } = require("./middlewares/cookieAuth");
 const { csrfProtection } = require("./middlewares/csrfMiddleware");
@@ -43,7 +44,6 @@ const promotionRoutes = require("./routes/promotionRoutes");
 const storeRoutes = require("./routes/storeRoutes");
 const appointmentRoutes = require("./routes/appointmentRoutes");
 const chatRoutes = require("./routes/chatRoutes");
-const path = require("path");
 
 const { startBullMQ, stopBullMQ } = require("./bullmq/bootstrap");
 const { shutdownStep } = require("./utils/shutdown");
@@ -198,11 +198,9 @@ app.use("/api/stores", storeRoutes);
 app.use("/api/appointments", appointmentRoutes);
 app.use("/api/chat", chatRoutes);
 
-// Static Files
-app.use(
-  "/uploads/avatars",
-  express.static(path.join(__dirname, "uploads/avatars")),
-);
+// Static Files — avatars only. Non-image extensions are rejected, and every
+// served avatar is sent as a download with nosniff (defense in depth).
+app.use("/uploads/avatars", avatarStatic);
 
 /* ============================================================
    Error Handling — centralized
